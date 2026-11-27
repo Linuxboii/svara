@@ -1,10 +1,10 @@
-# Nota Svara
+# Svara
 
 A polyphonic synthesizer in a single web page. Play it with the mouse, a touchscreen, or your computer keyboard.
 
 ## The name
 
-*Nota* is Latin for a mark or a written note. *Svara* (स्वर) is the Sanskrit word for a musical tone, the root of the sa-re-ga-ma scale. A note on paper and a note in the air.
+*Svara* (स्वर) is the Sanskrit word for a musical tone, the root of the sa-re-ga-ma scale. A synthesizer is a machine for making them.
 
 ## Features
 

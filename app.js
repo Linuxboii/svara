@@ -1,4 +1,4 @@
-// Nota Svara: a small polyphonic synthesizer built on the Web Audio API.
+// Svara: a small polyphonic synthesizer built on the Web Audio API.
 
 const $ = (sel) => document.querySelector(sel);
 
