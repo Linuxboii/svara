@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nota Svara</title>
+  <meta name="description" content="A polyphonic synthesizer that runs in your browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="synth" aria-labelledby="title">
+    <header class="brand">
+      <div>
+        <h1 id="title">Nota Svara</h1>
+        <p class="model">Model NS-26, eight-voice polyphonic</p>
+      </div>
+      <button id="power" class="power" type="button" aria-pressed="false">
+        <span class="led" aria-hidden="true"></span>
+        <span id="power-label">Power on</span>
+      </button>
+    </header>
+
+    <section class="scope-wrap" aria-label="Oscilloscope">
+      <canvas id="scope" width="900" height="160" aria-hidden="true"></canvas>
+      <p id="scope-hint" class="scope-hint">Press Power on, then play with the mouse or your keyboard (A to K).</p>
+    </section>
+
+    <div class="panel">
+      <fieldset class="module">
+        <legend>Oscillator</legend>
+        <div class="wave-group" role="radiogroup" aria-label="Waveform">
+          <label><input type="radio" name="wave" value="sine"><span>Sine</span></label>
+          <label><input type="radio" name="wave" value="triangle"><span>Tri</span></label>
+          <label><input type="radio" name="wave" value="sawtooth" checked><span>Saw</span></label>
+          <label><input type="radio" name="wave" value="square"><span>Square</span></label>
+        </div>
+        <label class="ctl"><span>Detune</span><input type="range" id="detune" min="0" max="50" value="8" step="1"><output for="detune">8 ct</output></label>
+        <label class="ctl"><span>Volume</span><input type="range" id="volume" min="0" max="100" value="60"><output for="volume">60%</output></label>
+      </fieldset>
+
+      <fieldset class="module">
+        <legend>Envelope</legend>
+        <label class="ctl"><span>Attack</span><input type="range" id="attack" min="0" max="2000" value="12"><output for="attack">12 ms</output></label>
+        <label class="ctl"><span>Decay</span><input type="range" id="decay" min="0" max="2000" value="260"><output for="decay">260 ms</output></label>
+        <label class="ctl"><span>Sustain</span><input type="range" id="sustain" min="0" max="100" value="55"><output for="sustain">55%</output></label>
+        <label class="ctl"><span>Release</span><input type="range" id="release" min="0" max="4000" value="420"><output for="release">420 ms</output></label>
+      </fieldset>
+
+      <fieldset class="module">
+        <legend>Filter</legend>
+        <label class="ctl"><span>Cutoff</span><input type="range" id="cutoff" min="0" max="100" value="62"><output for="cutoff">2.0 kHz</output></label>
+        <label class="ctl"><span>Resonance</span><input type="range" id="resonance" min="0" max="25" value="6" step="0.5"><output for="resonance">6.0</output></label>
+        <label class="ctl"><span>Env amount</span><input type="range" id="envamt" min="0" max="100" value="30"><output for="envamt">30%</output></label>
+      </fieldset>
+
+      <fieldset class="module">
+        <legend>Space</legend>
+        <label class="ctl"><span>Delay time</span><input type="range" id="dtime" min="20" max="1000" value="330"><output for="dtime">330 ms</output></label>
+        <label class="ctl"><span>Feedback</span><input type="range" id="dfb" min="0" max="85" value="35"><output for="dfb">35%</output></label>
+        <label class="ctl"><span>Delay mix</span><input type="range" id="dmix" min="0" max="100" value="22"><output for="dmix">22%</output></label>
+        <label class="ctl"><span>Reverb size</span><input type="range" id="rsize" min="2" max="60" value="22"><output for="rsize">2.2 s</output></label>
+        <label class="ctl"><span>Reverb mix</span><input type="range" id="rmix" min="0" max="100" value="25"><output for="rmix">25%</output></label>
+      </fieldset>
+
+      <fieldset class="module">
+        <legend>Arpeggiator</legend>
+        <label class="switch"><input type="checkbox" id="arp-on"><span>Arp on</span></label>
+        <label class="switch"><input type="checkbox" id="latch"><span>Latch</span></label>
+        <label class="ctl"><span>Tempo</span><input type="range" id="bpm" min="40" max="240" value="120"><output for="bpm">120 bpm</output></label>
+        <label class="ctl sel"><span>Pattern</span>
+          <select id="pattern">
+            <option value="up">Up</option>
+            <option value="down">Down</option>
+            <option value="updown">Up and down</option>
+            <option value="random">Random</option>
+            <option value="order">As played</option>
+          </select>
+        </label>
+        <label class="ctl sel"><span>Rate</span>
+          <select id="rate">
+            <option value="1">Quarter</option>
+            <option value="2" selected>Eighth</option>
+            <option value="3">Triplet</option>
+            <option value="4">Sixteenth</option>
+          </select>
+        </label>
+        <label class="ctl"><span>Octaves</span><input type="range" id="octaves" min="1" max="3" value="1"><output for="octaves">1</output></label>
+      </fieldset>
+    </div>
+
+    <section class="keys-wrap" aria-label="Keyboard">
+      <div class="octave-bar">
+        <button type="button" id="oct-down" aria-label="Octave down">Oct −</button>
+        <span id="oct-readout" aria-live="polite">Octave 4</span>
+        <button type="button" id="oct-up" aria-label="Octave up">Oct +</button>
+        <span class="kbd-hint">Keys A–; play notes, W E T Y U O P are sharps, Z and X shift octave.</span>
+      </div>
+      <div id="keyboard" class="keyboard"></div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
